@@ -154,7 +154,7 @@ For the backend, use the isolated cluster and documented environment to run test
 - Public interface labels and active icons use RWM; legacy brand assets are removed. Historical database/protocol identifiers and frozen SQL remain unchanged.
 - No real client KYC, CRM, legal e-signature, banking, market data or external calendar service is claimed as connected.
 - The local tests and browser checks are engineering evidence, not an independent security or regulatory audit. Live provider and Azure deployment verification remain separate.
-- Public publication is pending confirmation that the author owns the source or has the owner’s permission to release it. The included [MIT License](LICENSE) is the proposed release licence; no public repository has been created.
+- The author has confirmed ownership of the Brades-derived source and authorized this public release under the [MIT License](LICENSE). Third-party dependencies retain their own licences.
 
 ## Release verification details
 
