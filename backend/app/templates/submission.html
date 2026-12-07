@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Review and submit · Brades.AI</title>
+  <style>
+%%ASSET_CSS:base.css%%
+%%ASSET_CSS:submission.css%%
+  </style>
+</head>
+<body data-case="%%CASE%%" data-revision="%%REV%%" data-csrf="%%CSRF%%">
+  <main class="shell">
+    <header class="topbar">
+      <h1>Review and submit</h1>
+      <div>
+        <a class="btn btn-secondary" href="/intake/%%CASE%%">Intake</a>
+        <a class="btn btn-secondary" href="/documents/%%CASE%%">Documents</a>
+      </div>
+    </header>
+    <section class="card">
+      <h2>Submission checklist</h2>
+      <p>State: <strong>%%STATE%%</strong> · Revision %%REV%%</p>
+      <ul>%%MISSING%%</ul>
+      <p>Verification results must come from an authorized provider or controlled synthetic test setup; clients cannot mark checks passed.</p>
+      <button id="submit" class="btn btn-primary"%%DISABLED%%>Submit case for review</button>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+    <section class="card people">
+      <h2>Participants</h2>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Role</th><th>Email</th><th>Verification</th><th>Acknowledgement</th><th>Action</th></tr>
+        </thead>
+        <tbody>%%PEOPLE%%</tbody>
+      </table>
+    </section>
+    %%ADD%%
+    <section class="card">
+      <h2>Document acknowledgements</h2>
+      <p>Local demonstration only. No external signature provider or legal e-signature is connected. Replacing a document requires a new acknowledgement.</p>
+      %%ACKS%%
+    </section>
+  </main>
+  <script>
+%%ASSET_JS:submission.js%%
+  </script>
+</body>
+</html>

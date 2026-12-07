@@ -1,0 +1,21 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f7f3;
+  --surface: #ffffff;
+  --raised: #eef2ed;
+  --border: #e2e7df;
+  --text: #20382f;
+  --muted: #69756e;
+  --subtle: #737f76;
+  --accent: #876c35;
+  --primary: #254d40;
+  --danger: #a93241;
+  --green: #2e7253;
+  --amber: #8d641f;
+  --gold: #d9bd7e;
+  --sidebar: #162f27;
+  --radius: 18px;
+  --shadow: 0 5px 25px #1d362408;
+  --serif:
+    "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}

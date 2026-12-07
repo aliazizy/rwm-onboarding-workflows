@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="%%CSRF_TOKEN%%" />
+  <title>%%TRADE_NAME%% · Workspace</title>
+  <style>%%ASSET_CSS:base.css%%</style>
+</head>
+<body data-screen="workspace" data-tenant-id="%%TENANT_ID%%">
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="brand-mark" style="margin-bottom:0.25rem;"><span class="brand-dot"></span><span>%%TRADE_NAME%%</span></div>
+        <h1>%%LEGAL_NAME%%</h1>
+        <p style="color:var(--text-muted);font-size:0.9rem;">
+          Signed in as <strong>%%AUTH_EMAIL%%</strong> · Jurisdiction: %%JURISDICTION_CODE%%
+        </p>
+      </div>
+      <div class="topbar-actions">
+        %%REVIEW_QUEUE_LINK%%
+        <a href="/select-tenant" class="btn btn-secondary" id="switch-tenant-link">Switch Tenant</a>
+        <form method="post" action="/logout" style="display:inline;">
+          <input type="hidden" name="csrf_token" value="%%CSRF_TOKEN%%" />
+          <button type="submit" class="btn btn-secondary" id="sign-out-button">Sign Out</button>
+        </form>
+      </div>
+    </header>
+
+    <h2 class="section-title">Authorized Engagements</h2>
+    <table id="engagements-table">
+      <thead>
+        <tr>
+          <th>Engagement</th>
+          <th>Client Party</th>
+          <th>Module</th>
+          <th>Status</th>
+          <th>Access Mode</th>
+        </tr>
+      </thead>
+      <tbody>%%ENG_ROWS%%</tbody>
+    </table>
+
+    <h2 class="section-title">Authorized Onboarding Cases</h2>
+    <table id="cases-table">
+      <thead>
+        <tr>
+          <th>Case ID</th>
+          <th>Client Party</th>
+          <th>Engagement</th>
+          <th>State</th>
+          <th>Assigned Operator</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>%%CASE_ROWS%%</tbody>
+    </table>
+  </div>
+</body>
+</html>

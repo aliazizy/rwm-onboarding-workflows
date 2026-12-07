@@ -1,0 +1,18 @@
+{
+  "name": "RWM Portfolio Demonstration",
+  "short_name": "RWM",
+  "description": "Your private, connected client workspace",
+  "start_url": "/workspace",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#22322c",
+  "theme_color": "#22322c",
+  "icons": [
+    {
+      "src": "/rwm-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

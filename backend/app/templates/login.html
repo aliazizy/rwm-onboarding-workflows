@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In · Brades Onboarding Platform</title>
+  <style>%%ASSET_CSS:base.css%%</style>
+</head>
+<body data-screen="sign-in">
+  <main class="auth-container">
+    <div class="brand-mark"><span class="brand-dot"></span><span>Brades.AI</span></div>
+    <h1>Sign in to your account</h1>
+    <p class="subtitle">Enter your credentials to access your authorized tenant workspaces and client portals.</p>
+    %%INFO_HTML%%
+    %%ERR_HTML%%
+    <form id="sign-in-form" method="post" action="/login" novalidate>
+      <input type="hidden" name="csrf_token" value="%%CSRF_TOKEN%%" />
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required value="%%EMAIL_VALUE%%" placeholder="name@firm.com" />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••••••" />
+      </div>
+      <button type="submit" class="btn btn-primary" id="sign-in-submit">Sign In</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+test_approval_and_evidence_write_contend_on_case_lock (__main__.CoreSchemaTests.test_approval_and_evidence_write_contend_on_case_lock) ... ok
+test_approval_missing_check_rolls_back (__main__.CoreSchemaTests.test_approval_missing_check_rolls_back) ... ok
+test_auth_and_sensitive_writes_denied (__main__.CoreSchemaTests.test_auth_and_sensitive_writes_denied) ... ok
+test_complete_client_submit_review_approve_and_audit (__main__.CoreSchemaTests.test_complete_client_submit_review_approve_and_audit) ... ok
+test_concurrent_approvals_serialize_and_only_one_commits (__main__.CoreSchemaTests.test_concurrent_approvals_serialize_and_only_one_commits) ... ok
+test_context_resets_and_missing_context_fails_closed (__main__.CoreSchemaTests.test_context_resets_and_missing_context_fails_closed) ... ok
+test_cross_tenant_reads_writes_and_command_identity (__main__.CoreSchemaTests.test_cross_tenant_reads_writes_and_command_identity) ... ok
+test_invalidated_response_blocks_submission (__main__.CoreSchemaTests.test_invalidated_response_blocks_submission) ... ok
+test_missing_document_blocks_submission (__main__.CoreSchemaTests.test_missing_document_blocks_submission) ... ok
+test_missing_signature_blocks_submission (__main__.CoreSchemaTests.test_missing_signature_blocks_submission) ... ok
+test_override_dual_authorization_and_refresh_snapshot (__main__.CoreSchemaTests.test_override_dual_authorization_and_refresh_snapshot) ... ok
+test_portal_grant_must_match_engagement_party (__main__.CoreSchemaTests.test_portal_grant_must_match_engagement_party) ... ok
+test_required_party_participant_cannot_be_excluded_from_kyc (__main__.CoreSchemaTests.test_required_party_participant_cannot_be_excluded_from_kyc) ... ok
+test_review_evidence_edits_are_blocked (__main__.CoreSchemaTests.test_review_evidence_edits_are_blocked) ... ok
+test_revoked_portal_grant_cannot_submit (__main__.CoreSchemaTests.test_revoked_portal_grant_cannot_submit) ... ok
+test_role_function_and_rls_metadata (__main__.CoreSchemaTests.test_role_function_and_rls_metadata) ... ok
+test_sanctions_cannot_use_alternative_override_label (__main__.CoreSchemaTests.test_sanctions_cannot_use_alternative_override_label) ... ok
+test_snapshot_detects_changed_evidence (__main__.CoreSchemaTests.test_snapshot_detects_changed_evidence) ... ok
+test_stale_null_wrong_hash_and_actor_fail_without_side_effects (__main__.CoreSchemaTests.test_stale_null_wrong_hash_and_actor_fail_without_side_effects) ... ok
+test_submission_requires_all_evidence (__main__.CoreSchemaTests.test_submission_requires_all_evidence) ... ok
+test_unrelated_and_nonexistent_participants_rejected (__main__.CoreSchemaTests.test_unrelated_and_nonexistent_participants_rejected) ... ok
+test_webhook_deduplication (__main__.CoreSchemaTests.test_webhook_deduplication) ... ok
+test_wrong_document_hash_does_not_satisfy_signature (__main__.CoreSchemaTests.test_wrong_document_hash_does_not_satisfy_signature) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 6.116s
+
+OK

@@ -1,0 +1,31 @@
+.card { margin-bottom: 20px; }
+.card h2 { margin-bottom: 16px; }
+.card p { color: var(--text-secondary); margin: 12px 0; }
+td, th { padding: 12px; text-align: left; }
+li { margin: 8px 0; }
+ul { padding-left: 20px; }
+table { width: 100%; }
+a { color: var(--brand-accent); }
+fieldset { border: 0; margin-top: 20px; display: grid; gap: 12px; }
+fieldset label { display: block; font-weight: 600; color: var(--text-secondary); }
+fieldset select, fieldset input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+.document-review { min-width: 230px; display: grid; gap: 12px; }
+.document-review label { display: grid; gap: 8px; }
+.document-review textarea, .document-review select {
+  background: var(--bg-surface);
+  color: var(--text-main);
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+.review-reason { white-space: pre-wrap; }
+fieldset button { justify-self: start; }
+fieldset:disabled { opacity: .6; }
+.history { overflow-x: auto; }

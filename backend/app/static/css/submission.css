@@ -1,0 +1,17 @@
+.card { margin-bottom: 20px; }
+h2, p { margin-bottom: 16px; }
+td, th { padding: 10px; text-align: left; }
+a { color: var(--brand-accent); }
+ul { padding-left: 24px; }
+li { margin: 8px 0; }
+label { display: block; margin: 12px 0; }
+input:not([type=checkbox]), select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+.people { overflow: auto; }

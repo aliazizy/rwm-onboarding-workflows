@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="%%CSRF_TOKEN%%" />
+  <title>Select Tenant · Brades Onboarding Platform</title>
+  <style>%%ASSET_CSS:base.css%%</style>
+</head>
+<body data-screen="tenant-selection">
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="brand-mark" style="margin-bottom:0.25rem;"><span class="brand-dot"></span><span>Brades.AI</span></div>
+        <h1>Select a Tenant Workspace</h1>
+        <p style="color:var(--text-muted);font-size:0.9rem;">Signed in as <strong>%%AUTH_EMAIL%%</strong></p>
+      </div>
+      <div class="topbar-actions">
+        <form method="post" action="/logout">
+          <input type="hidden" name="csrf_token" value="%%CSRF_TOKEN%%" />
+          <button type="submit" class="btn btn-secondary" id="sign-out-button">Sign Out</button>
+        </form>
+      </div>
+    </header>
+    %%ERR_HTML%%
+    %%TENANTS_SECTION%%
+  </div>
+</body>
+</html>

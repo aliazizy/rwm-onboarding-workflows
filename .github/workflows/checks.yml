@@ -1,0 +1,62 @@
+name: Application checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: portfolio_ci_admin
+          POSTGRES_PASSWORD: disposable-ci-admin
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U portfolio_ci_admin -d postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      APP_ENV: development
+      SECRET_KEY: disposable-ci-secret-not-for-production-2026
+      BOOTSTRAP_DATABASE_URL: postgresql://portfolio_ci_admin:disposable-ci-admin@127.0.0.1:5432/postgres
+      DATABASE_URL: postgresql://brades_app_user:disposable-ci-app@127.0.0.1:5432/brades_dev
+      AUTH_DATABASE_URL: postgresql://brades_auth_user:disposable-ci-auth@127.0.0.1:5432/brades_dev
+      APP_DB_PASSWORD: disposable-ci-app
+      AUTH_DB_PASSWORD: disposable-ci-auth
+      DOCUMENT_STORAGE_BACKEND: postgres
+      AI_ENABLED: 'false'
+      INTAKE_AI_ENABLED: 'false'
+      MEETING_AI_ENABLED: 'false'
+      VOICE_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements.lock
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client-16
+      - run: echo /usr/lib/postgresql/16/bin >> "$GITHUB_PATH"
+      - run: python -m pip install --require-hashes -r backend/requirements.lock
+      - run: python -m pytest backend/tests -q
+  frontend:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npx next typegen
+      - run: npm run typecheck
+      - run: npm run build

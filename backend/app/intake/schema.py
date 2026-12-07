@@ -1,0 +1,193 @@
+"""Configurable wealth management intake schema definition."""
+from typing import Any, Dict
+
+WEALTH_INTAKE_WORKFLOW_ID = "wf_wealth"
+WEALTH_INTAKE_WORKFLOW_VERSION = 2
+
+WEALTH_INTAKE_FORM_SCHEMA: Dict[str, Any] = {
+    "workflow_id": WEALTH_INTAKE_WORKFLOW_ID,
+    "version": WEALTH_INTAKE_WORKFLOW_VERSION,
+    "is_intake_only": True,
+    "title": "Private Wealth Individual Client Intake",
+    "description": "Comprehensive onboarding intake for individual private wealth clients.",
+    "steps": [
+        {
+            "step_key": "personal_details",
+            "title": "Personal Details",
+            "description": "Basic identity and tax information.",
+            "fields": [
+                {
+                    "field_key": "title",
+                    "label": "Title",
+                    "type": "string",
+                    "required": False,
+                    "options": ["Mr", "Mrs", "Ms", "Miss", "Dr", "Prof"],
+                },
+                {
+                    "field_key": "first_name",
+                    "label": "First Name",
+                    "type": "string",
+                    "required": True,
+                    "min_length": 1,
+                    "max_length": 100,
+                },
+                {
+                    "field_key": "last_name",
+                    "label": "Last Name",
+                    "type": "string",
+                    "required": True,
+                    "min_length": 1,
+                    "max_length": 100,
+                },
+                {
+                    "field_key": "date_of_birth",
+                    "label": "Date of Birth",
+                    "type": "date",
+                    "required": True,
+                    "help_text": "Format: YYYY-MM-DD. Must be at least 18 years old.",
+                },
+                {
+                    "field_key": "nationality",
+                    "label": "Nationality",
+                    "type": "string",
+                    "required": True,
+                    "min_length": 2,
+                    "max_length": 2,
+                    "help_text": "Two-letter ISO country code (e.g. GB, US, CH).",
+                },
+                {
+                    "field_key": "tax_residency",
+                    "label": "Tax Residency Country",
+                    "type": "string",
+                    "required": True,
+                    "min_length": 2,
+                    "max_length": 2,
+                    "help_text": "Two-letter ISO country code.",
+                },
+            ],
+        },
+        {
+            "step_key": "contact_info",
+            "title": "Contact & Residential Details",
+            "description": "Contact coordinates and primary residential address.",
+            "fields": [
+                {
+                    "field_key": "primary_email",
+                    "label": "Primary Email",
+                    "type": "email",
+                    "required": True,
+                },
+                {
+                    "field_key": "phone_number",
+                    "label": "Telephone Number",
+                    "type": "string",
+                    "required": True,
+                    "min_length": 5,
+                    "max_length": 30,
+                },
+                {
+                    "field_key": "residential_address",
+                    "label": "Street Address",
+                    "type": "string",
+                    "required": True,
+                    "min_length": 3,
+                    "max_length": 255,
+                },
+                {
+                    "field_key": "city",
+                    "label": "City",
+                    "type": "string",
+                    "required": True,
+                    "min_length": 1,
+                    "max_length": 100,
+                },
+                {
+                    "field_key": "postal_code",
+                    "label": "Postal Code",
+                    "type": "string",
+                    "required": True,
+                    "min_length": 2,
+                    "max_length": 20,
+                },
+                {
+                    "field_key": "country",
+                    "label": "Country",
+                    "type": "string",
+                    "required": True,
+                    "min_length": 2,
+                    "max_length": 2,
+                },
+            ],
+        },
+        {
+            "step_key": "financial_profile",
+            "title": "Financial Profile & Source of Wealth",
+            "description": "Financial background and wealth origination.",
+            "fields": [
+                {
+                    "field_key": "employment_status",
+                    "label": "Employment Status",
+                    "type": "string",
+                    "required": True,
+                    "options": ["Employed", "SelfEmployed", "Retired", "Other"],
+                },
+                {
+                    "field_key": "annual_income",
+                    "label": "Gross Annual Income (GBP)",
+                    "type": "number",
+                    "required": True,
+                    "min": 0,
+                },
+                {
+                    "field_key": "estimated_net_worth",
+                    "label": "Estimated Net Worth (GBP)",
+                    "type": "number",
+                    "required": True,
+                    "min": 0,
+                },
+                {
+                    "field_key": "source_of_wealth",
+                    "label": "Primary Source of Wealth",
+                    "type": "string",
+                    "required": True,
+                    "options": ["Salary", "Business", "Inheritance", "Investments", "Other"],
+                },
+            ],
+        },
+        {
+            "step_key": "investment_objectives",
+            "title": "Investment Objectives & Risk Profile",
+            "description": "Investment risk appetite, timeframe, and preferences.",
+            "fields": [
+                {
+                    "field_key": "risk_tolerance",
+                    "label": "Risk Tolerance",
+                    "type": "string",
+                    "required": True,
+                    "options": ["Conservative", "Moderate", "Growth", "Aggressive"],
+                },
+                {
+                    "field_key": "investment_horizon_years",
+                    "label": "Investment Horizon (Years)",
+                    "type": "integer",
+                    "required": True,
+                    "min": 1,
+                    "max": 100,
+                },
+                {
+                    "field_key": "investment_objective",
+                    "label": "Primary Investment Objective",
+                    "type": "string",
+                    "required": True,
+                    "options": ["CapitalPreservation", "IncomeGeneration", "BalancedGrowth", "AggressiveGrowth"],
+                },
+                {
+                    "field_key": "esg_preference",
+                    "label": "Sustainable / ESG Investment Preference",
+                    "type": "boolean",
+                    "required": True,
+                },
+            ],
+        },
+    ],
+}

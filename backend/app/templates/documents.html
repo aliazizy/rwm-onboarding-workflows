@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documents · Brades.AI</title>
+  <style>
+%%ASSET_CSS:base.css%%
+%%ASSET_CSS:documents.css%%
+  </style>
+</head>
+<body data-case="%%CASE%%" data-revision="%%REV%%" data-csrf="%%CSRF%%">
+  <main class="shell">
+    <header class="topbar">
+      <h1>Documents</h1>
+      <div>
+        <a class="btn btn-secondary" href="/submission/%%CASE%%">Review and submit</a>
+        %%REVIEW_QUEUE_LINK%%
+        <a class="btn btn-secondary" href="/intake/%%CASE%%">Back to intake</a>
+      </div>
+    </header>
+    <section class="card">
+      <h2>Required evidence</h2>
+      <ul>%%CHECKLIST%%</ul>
+      <p>Each document version needs an adviser decision. Replacement files return to awaiting review.</p>
+    </section>
+    %%CORRECTIONS%%
+    <section class="card">
+      <h2>Upload or replace a document</h2>
+      <p>PDF, PNG or JPEG · maximum 5 MiB</p>
+      <form id="upload">
+        <fieldset%%DISABLED%%>
+          <label for="category">Document category</label>
+          <select id="category">%%OPTIONS%%</select>
+          <label for="file">File</label>
+          <input id="file" type="file" accept="application/pdf,image/png,image/jpeg" required>
+          <p id="replacement"></p>
+          <button class="btn btn-primary" type="submit">Upload document</button>
+          <button class="btn btn-secondary" type="button" id="reset">Cancel replacement</button>
+        </fieldset>
+      </form>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+    <section class="card history">
+      <h2>Documents and history</h2>
+      <table>
+        <thead>
+          <tr><th>Category</th><th>File</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>%%ROWS%%</tbody>
+      </table>
+    </section>
+  </main>
+  <script>
+%%ASSET_JS:documents.js%%
+  </script>
+</body>
+</html>

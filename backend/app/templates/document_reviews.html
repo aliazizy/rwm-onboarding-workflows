@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Document review queue · Brades.AI</title>
+  <style>
+%%ASSET_CSS:base.css%%
+%%ASSET_CSS:document_reviews.css%%
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <h1>Document review queue</h1>
+      <a class="btn btn-secondary" href="/workspace">Workspace</a>
+    </header>
+    <section class="card">
+      <p>Current documents awaiting a decision for your assigned engagements.</p>
+      <table>
+        <thead>
+          <tr><th>Client</th><th>Category</th><th>File</th><th>Action</th></tr>
+        </thead>
+        <tbody>%%ROWS%%</tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

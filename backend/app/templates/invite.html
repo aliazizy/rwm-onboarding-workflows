@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to %%TRADE_NAME%%</title>
+  <style>%%ASSET_CSS:base.css%%</style>
+</head>
+<body data-screen="invitation-landing" style="display:flex;align-items:center;justify-content:center;min-height:100vh;">
+  <div class="card" style="max-width:520px;width:100%;">
+    <div class="brand-mark" style="margin-bottom:1rem;"><span class="brand-dot"></span><span>%%TRADE_NAME%%</span></div>
+    <h1 style="font-size:1.6rem;margin-bottom:0.5rem;">Client Onboarding Invitation</h1>
+    <p style="color:var(--text-muted);font-size:0.95rem;margin-bottom:1.5rem;">
+      You have been invited to securely complete your onboarding with <strong>%%TRADE_NAME%%</strong>.
+    </p>
+    <div style="background:var(--bg-surface);padding:0.9rem 1.1rem;border-radius:8px;border:1px solid var(--border-subtle);font-size:0.9rem;">
+      <p style="color:var(--text-muted);">Invited Email: <strong style="color:var(--text-main);">%%RECIPIENT_EMAIL%%</strong></p>
+      <p style="color:var(--text-muted);margin-top:0.3rem;">Expires: %%EXPIRES_AT%%</p>
+    </div>
+    %%ACTION_CONTENT%%
+  </div>
+</body>
+</html>

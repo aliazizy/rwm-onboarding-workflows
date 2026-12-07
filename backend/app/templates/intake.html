@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="%%CSRF_TOKEN%%" />
+  <title>Wealth Intake · %%CASE_ID%%</title>
+  <style>%%ASSET_CSS:base.css%%</style>
+</head>
+<body data-screen="intake-form" data-case-id="%%CASE_ID%%" data-revision="%%REVISION%%" data-csrf-token="%%CSRF_TOKEN%%">
+  <div class="shell" style="max-width:960px;">
+    <header class="topbar">
+      <div>
+        <div class="brand-mark" style="margin-bottom:0.25rem;"><span class="brand-dot"></span><span>%%TENANT_TRADE_NAME%%</span></div>
+        <h1>%%SCHEMA_TITLE%%</h1>
+        <p style="color:var(--text-muted);font-size:0.9rem;">
+          Case: <code>%%CASE_ID%%</code> · State: <strong>%%STATE%%</strong> · Revision: <strong id="case-revision">%%REVISION%%</strong>
+        </p>
+      </div>
+      <div class="topbar-actions">
+        <a href="/submission/%%CASE_ID%%" class="btn btn-secondary">Review and submit</a>
+        <a href="/documents/%%CASE_ID%%" class="btn btn-secondary">Documents</a>
+        <a href="/workspace" class="btn btn-secondary">Back to Workspace</a>
+      </div>
+    </header>
+
+    %%ASSISTED_BANNER%%
+
+    <div class="card" style="margin-bottom:1.5rem;padding:1rem 1.25rem;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;font-size:0.9rem;">
+        <span>Intake Progress</span>
+        <strong id="progress-pct">%%PCT%%% Completed</strong>
+      </div>
+      <div style="background:var(--bg-surface);height:8px;border-radius:4px;overflow:hidden;">
+        <div id="progress-bar" style="background:var(--brand-primary);height:100%;width:%%PCT%%%;transition:width 0.3s ease;"></div>
+      </div>
+    </div>
+
+    <div id="conflict-banner" style="display:none;background:rgba(239,68,68,0.15);border:1px solid var(--danger);padding:1rem;border-radius:8px;margin-bottom:1.5rem;">
+      <strong style="color:var(--danger);">Revision Conflict (409)</strong>
+      <p style="color:var(--text-main);font-size:0.9rem;margin-top:0.25rem;">
+        This intake draft was modified by another session. Please reload to see latest answers.
+      </p>
+      <button class="btn btn-secondary" onclick="window.location.reload();" style="margin-top:0.5rem;">Reload Latest</button>
+    </div>
+
+    <form id="intake-form" onsubmit="return false;">
+      <fieldset %%FIELDSET_DISABLED%% style="border:0;min-width:0;">
+      %%ALL_STEPS_CONTENT%%
+      <div style="display:flex;gap:1rem;justify-content:flex-end;margin-top:1.5rem;">
+        <button type="button" class="btn btn-secondary" id="save-draft-btn" onclick="saveDraft();">
+          Save Draft
+        </button>
+      </div>
+      </fieldset>
+    </form>
+  </div>
+
+  <script>
+    var __brades_intake = { revision: %%REVISION%%, caseId: "%%CASE_ID%%", csrfToken: "%%CSRF_TOKEN%%" };
+%%ASSET_JS:intake.js%%
+  </script>
+</body>
+</html>

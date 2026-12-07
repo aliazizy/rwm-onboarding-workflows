@@ -1,0 +1,26 @@
+# Brades Backend Pinned Dependencies
+fastapi==0.115.7
+uvicorn[standard]==0.34.0
+pydantic==2.10.6
+pydantic-settings==2.9.1
+psycopg==3.2.4
+psycopg-binary==3.2.4
+psycopg-pool==3.2.4
+psycopg2-binary==2.9.9
+alembic==1.14.0
+sqlalchemy==2.0.38
+pytest==8.3.5
+httpx==0.28.1
+python-dotenv==1.1.0
+argon2-cffi==23.1.0
+
+# Passwordless Azure Blob document storage
+azure-storage-blob==12.24.1
+azure-identity==1.20.0
+
+# Migration job only: publish restricted runtime credentials to Key Vault.
+azure-keyvault-secrets==4.11.3
+
+# Bounded document reading and scanned-page/image normalization
+PyMuPDF==1.26.7
+Pillow==12.1.1
