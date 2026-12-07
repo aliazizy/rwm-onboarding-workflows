@@ -28,7 +28,7 @@ jobs:
       PGHOST: 127.0.0.1
       PGPORT: '5432'
       PGUSER: portfolio_ci_admin
-      PGPASSFILE: ${{ runner.temp }}/rwm-ci.pgpass
+      PGPASSFILE: /tmp/rwm-ci.pgpass
       DOCUMENT_STORAGE_BACKEND: postgres
       AI_ENABLED: 'false'
       INTAKE_AI_ENABLED: 'false'
